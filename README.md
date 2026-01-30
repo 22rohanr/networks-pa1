@@ -1,4 +1,4 @@
-# networks-pa1 — Milestone 1
+# Networks PA1
 
 This project implements Milestone 1 of PA1 using a simple three-service architecture:
 
@@ -30,6 +30,8 @@ source ~/.venv/bin/activate
 cd ~/pa1
 ```
 
+Create 3 terminals, one for each service below:
+
 2) Start Inventory server (gRPC):
 
 ```bash
@@ -56,7 +58,7 @@ Open the frontend in your browser:
 
 ## Service overview
 
-### Client — Streamlit
+### Client - Streamlit
 The client is a simple web UI built with Streamlit. It allows users to submit:
 - Grocery orders
 - Restock orders
@@ -65,7 +67,7 @@ When a user submits a form, the client sends an HTTP `POST` request with a JSON 
 
 ---
 
-### Ordering Service — Flask HTTP API
+### Ordering Service - Flask HTTP API
 The Ordering service acts as the system’s entry point and protocol translator.
 
 It exposes the following endpoints:
@@ -82,7 +84,7 @@ Ordering:
 
 ---
 
-### Inventory Service — gRPC + Protobuf
+### Inventory Service - gRPC + Protobuf
 The Inventory service runs a gRPC server (default port `50051`) and implements the method:
 
 ```
