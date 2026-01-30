@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+package grocery;
+
+// --- Messages ---
+message Item {
+  string name = 1;
+  int32 quantity = 2;
+}
+
+message GroceryOrder {
+  string customer_id = 1;
+  repeated Item items = 2;
+}
+
+message RestockOrder {
+  string supplier_id = 1;
+  repeated Item items = 2;
+}
+
+message OrderRequest {
+  oneof order {
+    GroceryOrder grocery = 1;
+    RestockOrder restock = 2;
+  }
+}
+
+enum Status {
+  STATUS_UNSPECIFIED = 0;
+  OK = 1;
+  BAD_REQUEST = 2;
+}
+
+message OrderReply {
+  Status status = 1;
+  string message = 2;
+}
+
+// --- Service ---
+service InventoryService {
+  rpc SubmitOrder (OrderRequest) returns (OrderReply);
+}
