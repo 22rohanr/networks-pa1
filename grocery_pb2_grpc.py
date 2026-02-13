@@ -5,7 +5,7 @@ import warnings
 
 import grocery_pb2 as grocery__pb2
 
-GRPC_GENERATED_VERSION = '1.76.0'
+GRPC_GENERATED_VERSION = '1.78.0'
 GRPC_VERSION = grpc.__version__
 _version_not_supported = False
 
@@ -26,8 +26,7 @@ if _version_not_supported:
 
 
 class InventoryServiceStub(object):
-    """--- Service ---
-    """
+    """Missing associated documentation comment in .proto file."""
 
     def __init__(self, channel):
         """Constructor.
@@ -40,13 +39,23 @@ class InventoryServiceStub(object):
                 request_serializer=grocery__pb2.OrderRequest.SerializeToString,
                 response_deserializer=grocery__pb2.OrderReply.FromString,
                 _registered_method=True)
+        self.RobotReport = channel.unary_unary(
+                '/grocery.InventoryService/RobotReport',
+                request_serializer=grocery__pb2.RobotResult.SerializeToString,
+                response_deserializer=grocery__pb2.RobotAck.FromString,
+                _registered_method=True)
 
 
 class InventoryServiceServicer(object):
-    """--- Service ---
-    """
+    """Missing associated documentation comment in .proto file."""
 
     def SubmitOrder(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def RobotReport(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -60,6 +69,11 @@ def add_InventoryServiceServicer_to_server(servicer, server):
                     request_deserializer=grocery__pb2.OrderRequest.FromString,
                     response_serializer=grocery__pb2.OrderReply.SerializeToString,
             ),
+            'RobotReport': grpc.unary_unary_rpc_method_handler(
+                    servicer.RobotReport,
+                    request_deserializer=grocery__pb2.RobotResult.FromString,
+                    response_serializer=grocery__pb2.RobotAck.SerializeToString,
+            ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
             'grocery.InventoryService', rpc_method_handlers)
@@ -69,8 +83,7 @@ def add_InventoryServiceServicer_to_server(servicer, server):
 
  # This class is part of an EXPERIMENTAL API.
 class InventoryService(object):
-    """--- Service ---
-    """
+    """Missing associated documentation comment in .proto file."""
 
     @staticmethod
     def SubmitOrder(request,
@@ -89,6 +102,105 @@ class InventoryService(object):
             '/grocery.InventoryService/SubmitOrder',
             grocery__pb2.OrderRequest.SerializeToString,
             grocery__pb2.OrderReply.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def RobotReport(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/grocery.InventoryService/RobotReport',
+            grocery__pb2.RobotResult.SerializeToString,
+            grocery__pb2.RobotAck.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+
+class PricingServiceStub(object):
+    """Missing associated documentation comment in .proto file."""
+
+    def __init__(self, channel):
+        """Constructor.
+
+        Args:
+            channel: A grpc.Channel.
+        """
+        self.GetBill = channel.unary_unary(
+                '/grocery.PricingService/GetBill',
+                request_serializer=grocery__pb2.BillRequest.SerializeToString,
+                response_deserializer=grocery__pb2.BillReply.FromString,
+                _registered_method=True)
+
+
+class PricingServiceServicer(object):
+    """Missing associated documentation comment in .proto file."""
+
+    def GetBill(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+
+def add_PricingServiceServicer_to_server(servicer, server):
+    rpc_method_handlers = {
+            'GetBill': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetBill,
+                    request_deserializer=grocery__pb2.BillRequest.FromString,
+                    response_serializer=grocery__pb2.BillReply.SerializeToString,
+            ),
+    }
+    generic_handler = grpc.method_handlers_generic_handler(
+            'grocery.PricingService', rpc_method_handlers)
+    server.add_generic_rpc_handlers((generic_handler,))
+    server.add_registered_method_handlers('grocery.PricingService', rpc_method_handlers)
+
+
+ # This class is part of an EXPERIMENTAL API.
+class PricingService(object):
+    """Missing associated documentation comment in .proto file."""
+
+    @staticmethod
+    def GetBill(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/grocery.PricingService/GetBill',
+            grocery__pb2.BillRequest.SerializeToString,
+            grocery__pb2.BillReply.FromString,
             options,
             channel_credentials,
             insecure,

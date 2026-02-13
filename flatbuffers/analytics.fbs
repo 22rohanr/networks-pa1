@@ -1,0 +1,13 @@
+namespace groceryfb;
+
+enum FBOutcome:byte { OK = 0, BAD_REQUEST = 1, OUT_OF_STOCK = 2, INTERNAL_ERROR = 3 }
+enum FBOrderType:byte { FETCH = 0, RESTOCK = 1 }
+
+table FBInvToAnalytics {
+  request_id:string;
+  order_type:FBOrderType;
+  outcome:FBOutcome;
+  latency_ms:long;
+}
+
+root_type FBInvToAnalytics;

@@ -1,0 +1,19 @@
+namespace groceryfb;
+
+table FBItem {
+  name:string;
+  quantity:int;
+}
+
+enum FBOrderType:byte { FETCH = 0, RESTOCK = 1 }
+
+table FBInvToRobots {
+  request_id:string;
+  order_type:FBOrderType;
+  customer_id:string;
+  supplier_id:string;
+  items:[FBItem];
+  aisle:string;
+}
+
+root_type FBInvToRobots;

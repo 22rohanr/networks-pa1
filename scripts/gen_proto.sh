@@ -1,10 +1,10 @@
-#!/usr/bin/env bash
-set -euo pipefail
-
-cd "$(dirname "$0")/.."
+#!/bin/bash
+set -e
 
 python -m grpc_tools.protoc \
-  -I protos \
+  -I./protos \
   --python_out=. \
   --grpc_python_out=. \
-  protos/grocery.proto
+  ./protos/grocery.proto
+
+echo "Generated grocery_pb2.py and grocery_pb2_grpc.py in repo root"

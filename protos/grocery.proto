@@ -1,8 +1,6 @@
 syntax = "proto3";
-
 package grocery;
 
-// --- Messages ---
 message Item {
   string name = 1;
   int32 quantity = 2;
@@ -29,14 +27,50 @@ enum Status {
   STATUS_UNSPECIFIED = 0;
   OK = 1;
   BAD_REQUEST = 2;
+  OUT_OF_STOCK = 3;
+  INTERNAL_ERROR = 4;
 }
 
 message OrderReply {
   Status status = 1;
   string message = 2;
+
+  repeated Item fulfilled = 3; // for grocery
+  double total_price = 4;      // for grocery
 }
 
-// --- Service ---
+// robots -> inventory
+message RobotResult {
+  string request_id = 1;
+  string robot_id = 2;
+  string aisle = 3;
+  Status status = 4;
+  string customer_id = 5;
+  string supplier_id = 6;
+  repeated Item handled = 7;
+}
+
+message RobotAck {
+  Status status = 1;
+  string message = 2;
+}
+
+// inventory -> pricing
+message BillRequest {
+  repeated Item items = 1;
+}
+
+message BillReply {
+  Status status = 1;
+  string message = 2;
+  double total_price = 3;
+}
+
 service InventoryService {
   rpc SubmitOrder (OrderRequest) returns (OrderReply);
+  rpc RobotReport (RobotResult) returns (RobotAck);
+}
+
+service PricingService {
+  rpc GetBill (BillRequest) returns (BillReply);
 }
