@@ -35,11 +35,10 @@ message OrderReply {
   Status status = 1;
   string message = 2;
 
-  repeated Item fulfilled = 3; // for grocery
-  double total_price = 4;      // for grocery
+  repeated Item fulfilled = 3;
+  double total_price = 4;
 }
 
-// robots -> inventory
 message RobotResult {
   string request_id = 1;
   string robot_id = 2;
@@ -55,7 +54,6 @@ message RobotAck {
   string message = 2;
 }
 
-// inventory -> pricing
 message BillRequest {
   repeated Item items = 1;
 }

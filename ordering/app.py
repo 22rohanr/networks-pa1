@@ -1,10 +1,10 @@
 from flask import Flask, request, jsonify
 import grpc
-
+import time
 import grocery_pb2
 import grocery_pb2_grpc
 
-INVENTORY_ADDR = "localhost:50051"  # if on same VM; change if on different host
+INVENTORY_ADDR = "172.16.6.67:50051"
 
 app = Flask(__name__)
 
@@ -18,9 +18,13 @@ def build_items(items_json):
     return items
 
 def call_inventory(order_request: grocery_pb2.OrderRequest):
+    t0 = time.time()
     with grpc.insecure_channel(INVENTORY_ADDR) as channel:
         stub = grocery_pb2_grpc.InventoryServiceStub(channel)
-        return stub.SubmitOrder(order_request)
+        resp = stub.SubmitOrder(order_request)
+    ms = int((time.time() - t0) * 1000)
+    print(f"[Ordering] latency_ms={ms} status={int(resp.status)} msg={resp.message}")
+    return resp
 
 @app.post("/order/grocery")
 def grocery_order():
@@ -35,7 +39,8 @@ def grocery_order():
         grocery=grocery_pb2.GroceryOrder(customer_id=customer_id, items=items)
     )
     reply = call_inventory(req)
-    return jsonify({"ok": reply.status == grocery_pb2.OK, "status": int(reply.status), "message": reply.message})
+    
+    return jsonify({"ok": reply.status == grocery_pb2.OK, "status": int(reply.status), "total_price": reply.total_price, "message": reply.message})
 
 @app.post("/order/restock")
 def restock_order():
