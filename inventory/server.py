@@ -131,7 +131,8 @@ class InventoryService(grocery_pb2_grpc.InventoryServiceServicer):
         self.analytics_pub.send("ANALYTICS", payload)
 
 def serve():
-    PRICING_ADDR = "172.16.6.107:50052"
+    # PRICING_ADDR = "172.16.6.107:50052"
+    PRICING_ADDR = os.environ.get("PRICING_GRPC_ADDR", "pricing:50052")
     server = grpc.server(futures.ThreadPoolExecutor(max_workers=20))
     grocery_pb2_grpc.add_InventoryServiceServicer_to_server(InventoryService(PRICING_ADDR), server)
     server.add_insecure_port("0.0.0.0:50051")

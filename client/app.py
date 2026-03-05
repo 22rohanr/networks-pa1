@@ -1,7 +1,8 @@
 import streamlit as st
 import requests
 
-ORDERING_BASE = "http://localhost:5000"
+# ORDERING_BASE = "http://localhost:5000"
+ORDERING_BASE = "http://localhost:5001"
 
 st.title("Team 3 UI")
 

@@ -1,14 +1,17 @@
 import time
 import zmq
 import grpc
-
+import os
 import grocery_pb2
 import grocery_pb2_grpc
 
 from flatbuffers_gen.groceryfb.FBInvToRobots import FBInvToRobots
 
-INVENTORY_ADDR = "172.16.6.67:50051"
-ZMQ_SUB_ADDR   = "tcp://172.16.6.67:5555"
+# INVENTORY_ADDR = "172.16.6.67:50051"
+# ZMQ_SUB_ADDR   = "tcp://172.16.6.67:5555"
+
+INVENTORY_ADDR = os.environ.get("INVENTORY_GRPC_ADDR", "inventory-external:50051")
+ZMQ_SUB_ADDR = os.environ.get("INVENTORY_ZMQ_ADDR", "tcp://inventory-external:5555")
 
 SLEEP_PER_UNIQUE_ITEM = 0.15
 SLEEP_DUMP = 0.25

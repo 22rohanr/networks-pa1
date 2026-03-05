@@ -1,5 +1,6 @@
 import sys
 import csv
+import os
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
@@ -7,7 +8,10 @@ import zmq
 
 from flatbuffers_gen.groceryfb.FBInvToAnalytics import FBInvToAnalytics
 
-ZMQ_SUB_ADDR = "tcp://172.16.6.67:5556"
+# ZMQ_SUB_ADDR = "tcp://172.16.6.67:5556"
+
+ZMQ_SUB_ADDR = os.environ.get("INVENTORY_ANALYTICS_ZMQ_ADDR", "tcp://inventory:5556")
+
 OUT = Path("analytics/results.csv")
 
 def main():

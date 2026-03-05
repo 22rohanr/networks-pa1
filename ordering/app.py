@@ -1,10 +1,12 @@
 from flask import Flask, request, jsonify
+import os
 import grpc
 import time
 import grocery_pb2
 import grocery_pb2_grpc
 
-INVENTORY_ADDR = "172.16.6.67:50051"
+INVENTORY_ADDR = os.environ.get("INVENTORY_GRPC_ADDR", "inventory-external:50051")
+# INVENTORY_ADDR = "172.16.6.67:50051"
 
 app = Flask(__name__)
 
@@ -62,4 +64,6 @@ def health():
     return jsonify({"ok": True})
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    # app.run(host="0.0.0.0", port=5000, debug=True)
+    port = int(os.environ.get("PORT", "5001"))
+    app.run(host="0.0.0.0", port=port, debug=True)
