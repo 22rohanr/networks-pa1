@@ -1,0 +1,21 @@
+
+File: steady_high.csv
+Total requests: 4000 | Failure rate: 0.00%
+
+== OVERALL (n=4000) ==
+p50: 103.0 ms
+p90: 155.7 ms
+p95: 577.3 ms
+p99: 1161.5 ms
+
+== POST /order/grocery (n=3223) ==
+p50: 104.2 ms
+p90: 156.9 ms
+p95: 584.1 ms
+p99: 1163.2 ms
+
+== POST /order/restock (n=777) ==
+p50: 96.9 ms
+p90: 142.7 ms
+p95: 368.7 ms
+p99: 1144.3 ms

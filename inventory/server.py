@@ -75,7 +75,9 @@ class InventoryService(grocery_pb2_grpc.InventoryServiceServicer):
         ping = build_inv_to_robot(request_id, order_type_fb, customer_id, supplier_id, "PING", [])
         self.robots_pub.send("ORDER", ping)
 
-        if not self.waiter.wait_all(request_id, timeout_s=15.0):
+        ROBOT_WAIT_TIMEOUT = float(os.getenv("ROBOT_WAIT_TIMEOUT", "15.0"))
+
+        if not self.waiter.wait_all(request_id, timeout_s=ROBOT_WAIT_TIMEOUT):
             self.waiter.cleanup(request_id)
             self._publish_analytics(request_id, order_type_fb, OUT_INTERNAL, start)
             return grocery_pb2.OrderReply(status=grocery_pb2.INTERNAL_ERROR, message="Timed out waiting for robots")
@@ -131,7 +133,8 @@ class InventoryService(grocery_pb2_grpc.InventoryServiceServicer):
         self.analytics_pub.send("ANALYTICS", payload)
 
 def serve():
-    PRICING_ADDR = "172.16.6.107:50052"
+    # PRICING_ADDR = "172.16.6.107:50052"
+    PRICING_ADDR = os.environ.get("PRICING_GRPC_ADDR", "pricing:50052")
     server = grpc.server(futures.ThreadPoolExecutor(max_workers=20))
     grocery_pb2_grpc.add_InventoryServiceServicer_to_server(InventoryService(PRICING_ADDR), server)
     server.add_insecure_port("0.0.0.0:50051")
