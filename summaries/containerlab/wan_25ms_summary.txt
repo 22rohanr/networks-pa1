@@ -1,0 +1,21 @@
+
+File: wan_25ms.csv
+Total requests: 195 | Failure rate: 0.00%
+
+== OVERALL (n=195) ==
+p50: 2914.0 ms
+p90: 2988.1 ms
+p95: 3000.9 ms
+p99: 3036.8 ms
+
+== POST /order/grocery (n=157) ==
+p50: 2917.9 ms
+p90: 2991.1 ms
+p95: 3003.3 ms
+p99: 3039.7 ms
+
+== POST /order/restock (n=38) ==
+p50: 2881.9 ms
+p90: 2959.6 ms
+p95: 2982.1 ms
+p99: 3010.6 ms

@@ -1,0 +1,21 @@
+
+File: wan_nodelay.csv
+Total requests: 1085 | Failure rate: 0.00%
+
+== OVERALL (n=1085) ==
+p50: 415.3 ms
+p90: 483.2 ms
+p95: 499.4 ms
+p99: 534.4 ms
+
+== POST /order/grocery (n=864) ==
+p50: 417.4 ms
+p90: 487.0 ms
+p95: 502.3 ms
+p99: 538.1 ms
+
+== POST /order/restock (n=221) ==
+p50: 409.2 ms
+p90: 470.6 ms
+p95: 486.0 ms
+p99: 506.2 ms

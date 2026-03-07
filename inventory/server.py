@@ -75,7 +75,9 @@ class InventoryService(grocery_pb2_grpc.InventoryServiceServicer):
         ping = build_inv_to_robot(request_id, order_type_fb, customer_id, supplier_id, "PING", [])
         self.robots_pub.send("ORDER", ping)
 
-        if not self.waiter.wait_all(request_id, timeout_s=15.0):
+        ROBOT_WAIT_TIMEOUT = float(os.getenv("ROBOT_WAIT_TIMEOUT", "15.0"))
+
+        if not self.waiter.wait_all(request_id, timeout_s=ROBOT_WAIT_TIMEOUT):
             self.waiter.cleanup(request_id)
             self._publish_analytics(request_id, order_type_fb, OUT_INTERNAL, start)
             return grocery_pb2.OrderReply(status=grocery_pb2.INTERNAL_ERROR, message="Timed out waiting for robots")
